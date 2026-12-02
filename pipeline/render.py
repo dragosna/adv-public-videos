@@ -5,13 +5,15 @@ Env: ELEVENLABS_API_KEY (optional: without it the video is rendered silent),
      ELEVENLABS_VOICE_ID (default: George), ELEVENLABS_MODEL (default: eleven_multilingual_v2)
 Output: docs/media/<slug>.mp4
 """
-import asyncio, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
+import asyncio, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
 from pathlib import Path
 from PIL import Image
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-VOICE = os.environ.get("ELEVENLABS_VOICE_ID") or "JBFqnCBsd6RMkjVDRZzb"
+VOICE = os.environ.get("ELEVENLABS_VOICE_ID") or "cjVigY5qzO86Huf0OWal"  # Eric: friendly, conversational
+MUSIC_VOLUME = float(os.environ.get("MUSIC_VOLUME") or 0.10)  # 10% under the voice
+DEFAULT_MUSIC = "Warm, modern instrumental background for an outdoor adventure explainer: soft lo-fi beat, light acoustic guitar and airy synth pads, positive and curious, steady medium tempo, no vocals, no big drops."
 MODEL = os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
 LEAD = 0.5   # seconds after a scene starts before its voice line begins
 TAIL = 0.7   # breathing room after the voice line ends
@@ -29,11 +31,31 @@ def tts(text, out):
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128",
         data=json.dumps({"text": text, "model_id": MODEL,
-                         "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}}).encode(),
+                         "voice_settings": {"stability": 0.6, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True, "speed": 1.0}}).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
     with urllib.request.urlopen(req, timeout=120) as r:
         out.write_bytes(r.read())
     return out
+
+def gen_music(prompt, seconds, out):
+    """Generate an instrumental bed with ElevenLabs Music. Returns path or None."""
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        return None
+    body = {"prompt": prompt, "music_length_ms": int(seconds * 1000) + 2000, "force_instrumental": True}
+    for attempt in (body, {k: v for k, v in body.items() if k != "force_instrumental"}):
+        req = urllib.request.Request("https://api.elevenlabs.io/v1/music?output_format=mp3_44100_128",
+            data=json.dumps(attempt).encode(),
+            headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                out.write_bytes(r.read())
+            return out
+        except urllib.error.HTTPError as e:
+            print(f"music generation failed ({e.code}): {e.read()[:300]!r}")
+            if e.code != 422:
+                break
+    return None
 
 async def record(html, workdir, total):
     async with async_playwright() as p:
@@ -99,12 +121,17 @@ def main(ep_dir):
             t += d
         labels = "".join(f"[a{k}]" for k in range(1, len(inputs) // 2 + 1))
         mix = f"{labels}amix=inputs={len(inputs)//2}:normalize=0[vo]"
-        music = ROOT / "music" / "bed.mp3"
+        music = ep_dir / "music.mp3"
+        if not music.exists() and (ROOT / "music" / "bed.mp3").exists():
+            music = ROOT / "music" / "bed.mp3"
+        if not music.exists():
+            gen_music(ep.get("music") or DEFAULT_MUSIC, total, ep_dir / "music.mp3")
+            music = ep_dir / "music.mp3"
         if music.exists():
             inputs += ["-stream_loop", "-1", "-i", str(music)]
             mi = sum(1 for x in inputs if x == "-i")  # index of music input
             filt.append(mix.replace("[vo]", "[vo0]"))
-            filt.append(f"[{mi}:a]volume=0.12,atrim=0:{total},afade=t=out:st={total-2}:d=2[bed]")
+            filt.append(f"[{mi}:a]volume={MUSIC_VOLUME},atrim=0:{total},afade=t=out:st={total-2}:d=2[bed]")
             filt.append("[vo0][bed]amix=inputs=2:normalize=0[vo]")
         else:
             filt.append(mix)
