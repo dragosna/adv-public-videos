@@ -61,3 +61,11 @@ To change the music, delete `music.mp3` and push. To change the voice for all, s
   posts are private or refused, so the user uploads the MP4 manually with a trending sound.
 - After posting, add the row to the project log `claude/content-log.md`, then read insights after 24 h and 7 days
   (Windsor `get_data`, fields `media_reach`, `media_saved`, `media_shares`, `media_views`, `media_like_count`).
+
+## The Book of Strangers videos
+Same pipeline, different look. Source of truth is `bos/episodes/<slug>.json` (scenes with `type` hook, question,
+lines, statement or end, each with its `vo` line). Run `python bos/build.py` to generate
+`episodes/<slug>/index.html` + `episode.json` from `bos/template.html`, then push to render.
+Voice: Brian (`nPczCjzI2devNBz1zQrb`), stability 0.45, style 0.35, speed 0.88. Music: deep ambient, 12%.
+Never present invented answers as real submissions: example lines use "Maybe yours is…" framing until real,
+consented answers from the site can be quoted.

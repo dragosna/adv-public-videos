@@ -3,7 +3,7 @@ name: Render episodes
 on:
   push:
     branches: [main]
-    paths: ["episodes/**", "pipeline/**", "music/**"]
+    paths: ["episodes/**", "pipeline/**", "music/**", "bos/**"]
   workflow_dispatch:
     inputs:
       episode:
@@ -41,8 +41,6 @@ jobs:
         run: |
           if [ -n "${{ github.event.inputs.episode }}" ]; then
             eps="episodes/${{ github.event.inputs.episode }}"
-          elif git diff --name-only HEAD~1 HEAD | grep -qE '^(pipeline|music)/'; then
-            eps=$(ls -d episodes/*/)
           else
             eps=$(git diff --name-only HEAD~1 HEAD | grep '^episodes/' | cut -d/ -f1-2 | sort -u)
           fi

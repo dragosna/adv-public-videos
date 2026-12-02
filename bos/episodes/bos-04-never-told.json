@@ -1,0 +1,94 @@
+{
+  "slug": "bos-04-never-told",
+  "title": "What I Never Told Anyone",
+  "series": "The Book of Strangers",
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian",
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.88
+  },
+  "music": "Mysterious, deep ambient: low drone, a soft heartbeat-like pulse, airy textures, sparse piano, slow and intimate, no vocals.",
+  "music_volume": 0.12,
+  "tail": 1.0,
+  "caption": "There's one thing you've never told anyone. 🤍\n\nIn September, 500 strangers will finally say it. One sentence each. Every answer anonymous. Then it becomes a book.\n\nCould you say yours in one sentence? 👇\n🔔 Follow so you're here when it opens.\n\n🔗 thebookofstrangers.com/never-told (link in bio)\n\n#thebookofstrangers #strangers #onesentence #bookstagram #booktok #writingcommunity #deepthoughts #anonymous #humanstories #words #secrets #confessions #unsaid",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 4,
+      "text": "There's one thing you've never told anyone.",
+      "vo": "There's one thing you've never told anyone."
+    },
+    {
+      "type": "question",
+      "dur": 5,
+      "book": "What I Never Told Anyone",
+      "text": "What have you never told anyone?",
+      "opens": "Opens 1 September · every answer anonymous",
+      "vo": "What have you never told anyone?"
+    },
+    {
+      "type": "statement",
+      "dur": 5,
+      "lines": [
+        [
+          "",
+          "No names."
+        ],
+        [
+          "",
+          "No faces."
+        ],
+        [
+          "big",
+          "Just the truth."
+        ],
+        [
+          "small",
+          "One sentence."
+        ]
+      ],
+      "vo": "No names. No faces. Just the truth. One sentence."
+    },
+    {
+      "type": "lines",
+      "dur": 8,
+      "label": "Maybe it sounds like…",
+      "lines": [
+        "I still read his old messages.",
+        "I was never as sure as I looked.",
+        "I forgave you a long time ago."
+      ],
+      "vo": "I still read his old messages. I was never as sure as I looked. I forgave you, a long time ago."
+    },
+    {
+      "type": "statement",
+      "dur": 6,
+      "lines": [
+        [
+          "",
+          "It opens in September."
+        ],
+        [
+          "big",
+          "Start thinking about yours."
+        ],
+        [
+          "small",
+          "Follow so you don't miss it."
+        ]
+      ],
+      "vo": "It opens in September. Start thinking about yours. Follow, so you don't miss it."
+    },
+    {
+      "type": "end",
+      "dur": 5,
+      "tag": "What I Never Told Anyone · opens 1 September",
+      "cta": "Follow the book",
+      "link": "thebookofstrangers.com/never-told",
+      "vo": "What I never told anyone. A book of strangers."
+    }
+  ]
+}

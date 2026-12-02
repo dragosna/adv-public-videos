@@ -1,0 +1,86 @@
+{
+  "slug": "bos-03-happy",
+  "title": "What Makes Us Happy",
+  "series": "The Book of Strangers",
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian",
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.88
+  },
+  "music": "Warm, deep ambient: soft felt piano, gentle low pads, a faint music box, slow, comforting and nostalgic, no drums, no vocals.",
+  "music_volume": 0.12,
+  "tail": 1.0,
+  "caption": "Happiness is usually smaller than we think. ☕️🐕🍞\n\nWhat makes YOU happy? Tell us in one sentence 👇 (the smaller, the better)\n📌 Save this for a hard day.\n\n500 strangers, one sentence each, printed as a real book you can hold or gift.\n🔗 thebookofstrangers.com/happy (link in bio)\n\n#thebookofstrangers #strangers #onesentence #bookstagram #booktok #writingcommunity #deepthoughts #anonymous #humanstories #words #happiness #smalljoys #gratitude",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 4,
+      "text": "Happiness is usually smaller than we think.",
+      "vo": "Happiness is usually smaller than we think."
+    },
+    {
+      "type": "question",
+      "dur": 4,
+      "book": "What Makes Us Happy",
+      "text": "What makes you happy?",
+      "opens": "Open now",
+      "vo": "What makes you happy?"
+    },
+    {
+      "type": "lines",
+      "dur": 8,
+      "label": "Maybe yours is…",
+      "lines": [
+        "warm bread on a cold morning.",
+        "my dog, waiting at the door.",
+        "coffee before anyone wakes up."
+      ],
+      "vo": "Maybe it's warm bread on a cold morning. Your dog, waiting at the door. The first coffee, before anyone wakes up."
+    },
+    {
+      "type": "statement",
+      "dur": 5,
+      "lines": [
+        [
+          "",
+          "500 strangers."
+        ],
+        [
+          "big",
+          "500 small joys."
+        ],
+        [
+          "small",
+          "One book you can hold."
+        ]
+      ],
+      "vo": "Five hundred strangers. Five hundred small joys. One book you can hold."
+    },
+    {
+      "type": "statement",
+      "dur": 5,
+      "lines": [
+        [
+          "",
+          "Write yours in one sentence."
+        ],
+        [
+          "small",
+          "Then give it to someone who makes you happy."
+        ]
+      ],
+      "vo": "Write yours in one sentence. Then give the book to someone who makes you happy."
+    },
+    {
+      "type": "end",
+      "dur": 5,
+      "tag": "What Makes Us Happy · open now",
+      "cta": "Add your sentence",
+      "link": "thebookofstrangers.com/happy",
+      "vo": "What makes us happy. Add your sentence."
+    }
+  ]
+}

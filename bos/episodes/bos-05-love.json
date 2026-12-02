@@ -1,0 +1,71 @@
+{
+  "slug": "bos-05-love",
+  "title": "When I Knew It Was Love",
+  "series": "The Book of Strangers",
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian",
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 0.88
+  },
+  "music": "Deep, romantic ambient: slow warm strings, soft piano, gentle low swell, tender and intimate, no drums, no vocals.",
+  "music_volume": 0.12,
+  "tail": 1.0,
+  "caption": "There's always one exact moment. ❤️\n\nWhen did you know it was love? One sentence. Write it for them, then show them the page in a real book.\n\nTag the person you'd write it about 👇\n🔔 Opens 20 January. Follow so you're first.\n\n🔗 thebookofstrangers.com/love (link in bio)\n\n#thebookofstrangers #strangers #onesentence #bookstagram #booktok #writingcommunity #deepthoughts #anonymous #humanstories #words #love #lovestory #couples #valentinesday",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 4,
+      "text": "There's always one exact moment.",
+      "vo": "There's always one exact moment."
+    },
+    {
+      "type": "question",
+      "dur": 4,
+      "book": "When I Knew It Was Love",
+      "text": "When did you know it was love?",
+      "opens": "Opens 20 January",
+      "vo": "When did you know it was love?"
+    },
+    {
+      "type": "lines",
+      "dur": 8,
+      "label": "Maybe it was when…",
+      "lines": [
+        "they laughed at my worst joke.",
+        "they remembered how I take my tea.",
+        "they drove four hours to say goodnight."
+      ],
+      "vo": "Maybe it was when they laughed at your worst joke. When they remembered how you take your tea. When they drove four hours, just to say goodnight."
+    },
+    {
+      "type": "statement",
+      "dur": 5,
+      "lines": [
+        [
+          "",
+          "Write it for them."
+        ],
+        [
+          "big",
+          "Show them the page."
+        ],
+        [
+          "small",
+          "Just in time for Valentine's Day."
+        ]
+      ],
+      "vo": "Write it for them. Then show them the page. Just in time for Valentine's Day."
+    },
+    {
+      "type": "end",
+      "dur": 5,
+      "tag": "When I Knew It Was Love · opens 20 January",
+      "cta": "Follow so you're first",
+      "link": "thebookofstrangers.com/love",
+      "vo": "When I knew it was love. Follow, so you're first."
+    }
+  ]
+}

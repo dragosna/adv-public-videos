@@ -24,14 +24,16 @@ def sh(*a):
 def duration(path):
     return float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)))
 
-def tts(text, out):
+def tts(text, out, voice=None):
     key = os.environ.get("ELEVENLABS_API_KEY")
     if not key:
         return None
+    v = voice or {}
+    settings = {"stability": v.get("stability", 0.6), "similarity_boost": v.get("similarity_boost", 0.75),
+                "style": v.get("style", 0.0), "use_speaker_boost": True, "speed": v.get("speed", 1.0)}
     req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128",
-        data=json.dumps({"text": text, "model_id": MODEL,
-                         "voice_settings": {"stability": 0.6, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True, "speed": 1.0}}).encode(),
+        f"https://api.elevenlabs.io/v1/text-to-speech/{v.get('id', VOICE)}?output_format=mp3_44100_128",
+        data=json.dumps({"text": text, "model_id": MODEL, "voice_settings": settings}).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
     with urllib.request.urlopen(req, timeout=120) as r:
         out.write_bytes(r.read())
@@ -94,9 +96,9 @@ def main(ep_dir):
     tmp = Path(tempfile.mkdtemp())
     clips, durs = [], []
     for i, (text, d) in enumerate(zip(lines, base)):
-        clip = tts(text, tmp / f"vo_{i}.mp3")
+        clip = tts(text, tmp / f"vo_{i}.mp3", ep.get("voice"))
         if clip:
-            need = LEAD + duration(clip) + TAIL
+            need = LEAD + duration(clip) + ep.get("tail", TAIL)
             d = max(d, round(need + 0.05, 2))
         clips.append(clip); durs.append(d)
     it = iter(durs)
@@ -131,7 +133,7 @@ def main(ep_dir):
             inputs += ["-stream_loop", "-1", "-i", str(music)]
             mi = sum(1 for x in inputs if x == "-i")  # index of music input
             filt.append(mix.replace("[vo]", "[vo0]"))
-            filt.append(f"[{mi}:a]volume={MUSIC_VOLUME},atrim=0:{total},afade=t=out:st={total-2}:d=2[bed]")
+            filt.append(f"[{mi}:a]volume={ep.get('music_volume', MUSIC_VOLUME)},atrim=0:{total},afade=t=in:st=0:d=1.5,afade=t=out:st={total-2.5}:d=2.5[bed]")
             filt.append("[vo0][bed]amix=inputs=2:normalize=0[vo]")
         else:
             filt.append(mix)
