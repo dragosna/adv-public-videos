@@ -11,7 +11,7 @@ from PIL import Image
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-VOICE = os.environ.get("ELEVENLABS_VOICE_ID") or "cjVigY5qzO86Huf0OWal"  # Eric: friendly, conversational
+VOICE = os.environ.get("ELEVENLABS_VOICE_ID") or "TX3LPaxmHKxFdv7VOQHJ"  # Liam
 MUSIC_VOLUME = float(os.environ.get("MUSIC_VOLUME") or 0.10)  # 10% under the voice
 DEFAULT_MUSIC = "Warm, modern instrumental background for an outdoor adventure explainer: soft lo-fi beat, light acoustic guitar and airy synth pads, positive and curious, steady medium tempo, no vocals, no big drops."
 MODEL = os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
