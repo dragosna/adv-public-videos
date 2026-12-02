@@ -1,0 +1,67 @@
+name: Render episodes
+
+on:
+  push:
+    branches: [main]
+    paths: ["episodes/**", "pipeline/**", "music/**"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder to re-render (e.g. 10-avalanches). Empty = all changed."
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+
+      - name: Pick episodes to render
+        id: pick
+        run: |
+          if [ -n "${{ github.event.inputs.episode }}" ]; then
+            eps="episodes/${{ github.event.inputs.episode }}"
+          elif git diff --name-only HEAD~1 HEAD | grep -qE '^(pipeline|music)/'; then
+            eps=$(ls -d episodes/*/)
+          else
+            eps=$(git diff --name-only HEAD~1 HEAD | grep '^episodes/' | cut -d/ -f1-2 | sort -u)
+          fi
+          # also render any episode that has no video yet
+          for d in episodes/*/; do s=$(basename $d); [ -f docs/media/$s.mp4 ] || eps="$eps episodes/$s"; done
+          echo "list=$(echo $eps | tr ' ' '\n' | sed 's:/*$::' | sort -u | tr '\n' ' ')" >> $GITHUB_OUTPUT
+
+      - name: Render (ElevenLabs voice + animation)
+        if: steps.pick.outputs.list != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+        run: python pipeline/render.py ${{ steps.pick.outputs.list }}
+
+      - name: Publish videos (GitHub Pages serves docs/)
+        if: steps.pick.outputs.list != ''
+        run: |
+          git config user.name "adventour-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/media
+          git diff --cached --quiet || git commit -m "Render: ${{ steps.pick.outputs.list }}"
+          git push
