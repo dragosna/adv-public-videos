@@ -1,0 +1,62 @@
+{
+  "kind": "overlay",
+  "slug": "giveaway-santa-ice-climbing",
+  "title": "Giveaway: guided ice climbing for you + a friend",
+  "voice": {
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "speed": 1.02
+  },
+  "music": "Joyful festive winter adventure instrumental: sleigh bells, plucked strings, light upbeat percussion, warm and exciting, medium-fast tempo, no vocals.",
+  "music_volume": 0.1,
+  "source_volume": 0.5,
+  "start": 0.35,
+  "gap": 0.25,
+  "tail": 2.0,
+  "fill": {
+    "__WINNER_DATE__": "21 December"
+  },
+  "cues": [
+    {
+      "id": "hook",
+      "vo": "Even Santa doesn't climb ice without a guide."
+    },
+    {
+      "id": "prize",
+      "vo": "So this Christmas, we're giving away a guided ice climbing day, for you and a friend."
+    },
+    {
+      "id": "how",
+      "vo": "Here's how to enter.",
+      "min_start": 6.1
+    },
+    {
+      "id": "s1",
+      "vo": "Follow get adventour."
+    },
+    {
+      "id": "s2",
+      "vo": "Like this video."
+    },
+    {
+      "id": "s3",
+      "vo": "Tag the friend you'd climb with, in the comments."
+    },
+    {
+      "id": "s4",
+      "vo": "Bonus entry: share it to your story."
+    },
+    {
+      "id": "end",
+      "vo": "Winner announced on December twenty-first. Good luck!"
+    }
+  ],
+  "caption": "🎁 GIVEAWAY: win a guided ice climbing day for YOU + 1 FRIEND ❄️⛏️\n\nEven Santa doesn't climb ice without a guide. Neither should you.\n\nHow to enter:\n1️⃣ Follow @get.adventour\n2️⃣ Like this video\n3️⃣ Tag the friend you'd climb with in the comments (one tag = one entry)\n➕ Bonus entry: share this Reel to your story and tag us\n\n📅 Ends 20 December, 23:59. Winner announced 21 December.\n📍 [LOCATION / dates of the climb]\n🔞 18+. [Eligibility]. Full rules: link in bio.\nThis giveaway is not sponsored, endorsed or administered by Instagram.\n\n#getadventour #giveaway #iceclimbing #christmasgiveaway #winteradventure #mountainlife #climbing #iceaxe #mountainguide #adventuretravel #santaclaus #winter",
+  "clip_end": 8.9,
+  "loop": [
+    7.95,
+    8.9
+  ]
+}

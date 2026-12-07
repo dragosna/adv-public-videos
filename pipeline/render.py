@@ -88,6 +88,10 @@ def play_start(webm, tmp):
 def main(ep_dir):
     ep_dir = Path(ep_dir).resolve()
     ep = json.loads((ep_dir / "episode.json").read_text())
+    if ep.get("kind") == "overlay":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from overlay import render_overlay
+        return render_overlay(ep_dir, ep)
     src = (ep_dir / "index.html").read_text()
     base = [int(x) for x in re.findall(r'data-dur="(\d+(?:\.\d+)?)"', src)]
     lines = ep["voiceover"]
