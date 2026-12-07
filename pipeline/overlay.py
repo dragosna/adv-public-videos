@@ -57,6 +57,12 @@ def render_overlay(ep_dir, ep):
         head = (f"[0:v]fps={FPS},split[s0][s1];[s0]trim=0:{blen},setpts=PTS-STARTPTS[h];"
                 f"[s1]trim={a0}:{a1},setpts=PTS-STARTPTS,split[f][r0];[r0]reverse[r];[f][r]concat=n=2:v=1:a=0,"
                 f"loop=loop={int(hold / (2 * (a1 - a0))) + 2}:size={n}:start=0[pp];[h][pp]concat=n=2:v=1:a=0,trim=0:{total + 0.5},")
+    elif ep.get("freeze_at") is not None:  # end on a chosen still from the clip (short crossfade into it)
+        ft = float(ep["freeze_at"]); xf = 0.35
+        head = (f"[0:v]fps={FPS},split[s0][s1];[s0]trim=0:{blen},setpts=PTS-STARTPTS[h];"
+                f"[s1]trim={ft}:{ft + 0.5},setpts=PTS-STARTPTS,select='eq(n,0)',"
+                f"tpad=stop_mode=clone:stop_duration={hold + 1.5:.2f},fps={FPS}[fz];"
+                f"[h][fz]xfade=transition=fade:duration={xf}:offset={blen - xf:.2f},")
     else:
         head = f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration={hold + 0.5:.2f},"
     vf = (head + f"scale=w='trunc(2160*(1+{zt})/2)*2':h='trunc(3840*(1+{zt})/2)*2':eval=frame:flags=lanczos,"

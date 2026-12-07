@@ -16,7 +16,7 @@
   "gap": 0.25,
   "tail": 2.0,
   "fill": {
-    "__WINNER_DATE__": "21 December"
+    "__WINNER_DATE__": "5 January"
   },
   "cues": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "how",
       "vo": "Here's how to enter.",
-      "min_start": 6.1
+      "min_start": 8.9
     },
     {
       "id": "s1",
@@ -50,13 +50,10 @@
     },
     {
       "id": "end",
-      "vo": "Winner announced on December twenty-first. Good luck!"
+      "vo": "Winner announced on January fifth. Good luck!"
     }
   ],
-  "caption": "🎁 GIVEAWAY: win a guided ice climbing day for YOU + 1 FRIEND ❄️⛏️\n\nEven Santa doesn't climb ice without a guide. Neither should you.\n\nHow to enter:\n1️⃣ Follow @get.adventour\n2️⃣ Like this video\n3️⃣ Tag the friend you'd climb with in the comments (one tag = one entry)\n➕ Bonus entry: share this Reel to your story and tag us\n\n📅 Ends 20 December, 23:59. Winner announced 21 December.\n📍 [LOCATION / dates of the climb]\n🔞 18+. [Eligibility]. Full rules: link in bio.\nThis giveaway is not sponsored, endorsed or administered by Instagram.\n\n#getadventour #giveaway #iceclimbing #christmasgiveaway #winteradventure #mountainlife #climbing #iceaxe #mountainguide #adventuretravel #santaclaus #winter",
-  "clip_end": 8.9,
-  "loop": [
-    7.95,
-    8.9
-  ]
+  "caption": "🎁 GIVEAWAY: win a guided ice climbing day for YOU + 1 FRIEND ❄️⛏️\n\nEven Santa doesn't climb ice without a guide. Neither should you.\n\nHow to enter:\n1️⃣ Follow @get.adventour\n2️⃣ Like this video\n3️⃣ Tag the friend you'd climb with in the comments (one tag = one entry)\n➕ Bonus entry: share this Reel to your story and tag us\n\n📅 Ends 4 January, 23:59. Winner announced 5 January.\n📍 [LOCATION / dates of the climb]\n🔞 18+. [Eligibility]. Full rules: link in bio.\nThis giveaway is not sponsored, endorsed or administered by Instagram.\n\n#getadventour #giveaway #iceclimbing #christmasgiveaway #winteradventure #mountainlife #climbing #iceaxe #mountainguide #adventuretravel #santaclaus #winter",
+  "clip_end": 9.1,
+  "freeze_at": 1.625
 }
