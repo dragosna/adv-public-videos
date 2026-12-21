@@ -19,10 +19,10 @@ def crunch(t,v):
     for k in range(7):y=T(.05);add(t+k*.022+r.random()*.01,noise(.05,900,5200)*np.exp(-y*70),v*r.uniform(.4,1))
 w=noise(D,120,700);l=np.interp(np.arange(N)/sr,np.arange(0,D+1,.7),r.uniform(.35,1,len(np.arange(0,D+1,.7))));o+=w*l*.08
 whoosh(.12,.4,.6);hit(1.2,.5,1.3);whoosh(3.3,.35,.4);whoosh(3.6,.36,.45);hit(.8,3.95,1.2)
-for c in(7.4,11.6,15.6):whoosh(c-.2,.42,.45)
-for c,f in((11.65,48),(15.65,42)):
+for c in(7.4,12.4,16.6):whoosh(c-.2,.42,.45)
+for c,f in((12.45,48),(16.65,42)):
     x=T(1.4);add(c,np.sin(2*np.pi*(f*x+18*(1-np.exp(-x*9))/9))*np.exp(-x*3.2),.8)
-for k in range(7):y=T(.06);add(12.7+k*.11,noise(.06,1800,6000)*np.exp(-y*80),.22)
-for k,f in enumerate((1046.5,1318.5,1568,2093)):x=T(1.7);add(16.3+k*.075,np.sin(2*np.pi*f*x)*np.exp(-x*3.3),.12)
+for k in range(7):y=T(.06);add(13.55+k*.11,noise(.06,1800,6000)*np.exp(-y*80),.22)
+for k,f in enumerate((1046.5,1318.5,1568,2093)):x=T(1.7);add(17.3+k*.075,np.sin(2*np.pi*f*x)*np.exp(-x*3.3),.12)
 o=np.tanh(o*1.1);o/=np.abs(o).max()/.9
 with wave.open(sys.argv[1],'wb')as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(sr);f.writeframes((o*32767).astype('<i2').tobytes())
