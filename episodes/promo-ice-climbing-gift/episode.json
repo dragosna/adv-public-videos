@@ -1,0 +1,35 @@
+{
+  "kind": "overlay",
+  "slug": "promo-ice-climbing-gift",
+  "title": "Ice climbing promo (animated): book it or gift it",
+  "voice": {
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "speed": 1.0
+  },
+  "music": "Playful, warm cinematic winter instrumental for an animated short: pizzicato strings, soft bells, light percussion and a gentle uplifting melody, medium tempo, no vocals.",
+  "music_volume": 0.1,
+  "source_volume": 0.6,
+  "start": 0.4,
+  "gap": 0.3,
+  "tail": 2.6,
+  "cues": [
+    {
+      "id": "hook",
+      "vo": "Would you climb a frozen waterfall?"
+    },
+    {
+      "id": "book",
+      "vo": "Book your ice climbing tour now, on Adventour.",
+      "min_start": 3.4
+    },
+    {
+      "id": "gift",
+      "vo": "Or make it a gift for someone.",
+      "min_start": 9.4
+    }
+  ],
+  "caption": "Would you climb a frozen waterfall? 🧊⛏️\n\nBook your ice climbing tour with a certified guide, or make it a gift for someone who needs an adventure 🎁\n\nTag the person you'd take with you 👇\n📌 Save it for your winter plans.\n\n👉 getadventour.com (link in bio)\n\n#getadventour #adventour #iceclimbing #frozenwaterfall #giftidea #christmasgift #experiencegift #winteradventure #mountainguide #adventuretravel #romania #climbing #animation"
+}
