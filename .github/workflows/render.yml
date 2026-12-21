@@ -46,7 +46,8 @@ jobs:
           fi
           # also render any episode that has no video yet
           for d in episodes/*/; do s=$(basename $d); [ -f docs/media/$s.mp4 ] || eps="$eps episodes/$s"; done
-          echo "list=$(echo $eps | tr ' ' '\n' | sed 's:/*$::' | sort -u | tr '\n' ' ')" >> $GITHUB_OUTPUT
+          keep=""; for d in $(echo $eps | tr ' ' '\n' | sed 's:/*$::' | sort -u); do [ -f "$d/episode.json" ] && keep="$keep $d"; done
+          echo "list=$(echo $keep)" >> $GITHUB_OUTPUT
 
       - name: Render (ElevenLabs voice + animation)
         if: steps.pick.outputs.list != ''
