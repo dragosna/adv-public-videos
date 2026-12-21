@@ -1,0 +1,42 @@
+{
+  "kind": "overlay",
+  "slug": "promo-ice-climbing-3d",
+  "title": "Ice climbing promo (3D animation): book it or gift it",
+  "clip": {
+    "model": "gemini-omni-1.2-flash",
+    "seconds": 12,
+    "aspect": "9:16",
+    "resolution": "720p",
+    "prompt": "Vertical 9:16 stylized 3D animated short, 12 seconds, in the look of a modern animated feature film: soft rounded shapes, toy-like proportions, glossy translucent blue ice, fluffy snow, warm early-morning light, gentle depth of field. Color palette: deep green pine forest, teal and mint, warm yellow accents, white snow. No real people and no photorealism: the only character is a small cute cartoon climber with a round yellow helmet, a teal puffy jacket, mittens and simple dot eyes. No text, no letters, no logos, no captions anywhere in the video.\n\n[0-3s] Extreme close-up: a chunky toy-like ice axe with a teal handle and a yellow pick swings in and bites into glossy blue ice. Sparkling ice chips fly toward the camera.\n[3-7s] Wide shot, camera slowly craning up: the small cartoon climber climbs a giant frozen waterfall of translucent blue ice between snowy cliffs and pine trees, swinging two ice axes and kicking tiny crampons into the ice, a yellow rope trailing above.\n[7-9.5s] The climber reaches the top, raises both ice axes and does a happy little jump. Snow sparkles in the sunlight.\n[9.5-12s] Cut to the base of the frozen waterfall: a small gift box wrapped in teal paper with a yellow ribbon sits on the snow in the upper half of the frame, an ice axe leaning beside it. The camera slowly pushes in, then holds completely still for the last second.\n\nSound: only crisp ice impacts, crunching snow and soft wind. No dialogue, no narration, no music."
+  },
+  "voice": {
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "speed": 1.0
+  },
+  "music": "Playful, warm cinematic winter instrumental for an animated short: pizzicato strings, soft bells, light percussion and a gentle uplifting melody, medium tempo, no vocals.",
+  "music_volume": 0.1,
+  "source_volume": 0.5,
+  "start": 0.4,
+  "gap": 0.3,
+  "tail": 2.6,
+  "cues": [
+    {
+      "id": "hook",
+      "vo": "Would you climb a frozen waterfall?"
+    },
+    {
+      "id": "book",
+      "vo": "Book your ice climbing tour now, on Adventour.",
+      "min_start": 3.4
+    },
+    {
+      "id": "gift",
+      "vo": "Or make it a gift for someone.",
+      "min_start": 9.4
+    }
+  ],
+  "caption": "Would you climb a frozen waterfall? 🧊⛏️\n\nBook your ice climbing tour with a certified guide, or make it a gift for someone who needs an adventure 🎁\n\nTag the person you'd take with you 👇\n📌 Save it for your winter plans.\n\n👉 getadventour.com (link in bio)\n\n#getadventour #adventour #iceclimbing #frozenwaterfall #giftidea #christmasgift #experiencegift #winteradventure #mountainguide #adventuretravel #romania #climbing #3danimation"
+}

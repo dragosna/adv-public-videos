@@ -4,7 +4,7 @@ episode.json: kind=overlay, cues=[{id, vo, min_start?}], gap, start, tail, voice
 source_volume, fill (text replacements for overlay.tpl.html). Files: base.mp4, overlay.tpl.html.
 The clip plays once; if the voiceover runs longer, the last frame holds with a slow zoom.
 """
-import asyncio, json, shutil, tempfile
+import asyncio, json, os, shutil, tempfile
 from pathlib import Path
 from playwright.async_api import async_playwright
 import render as R
@@ -33,6 +33,9 @@ async def overlay_frames(html, out_dir, total):
         await b.close()
 
 def render_overlay(ep_dir, ep):
+    if not (ep_dir / "base.mp4").exists() and ep.get("clip") and not os.environ.get("GEMINI_API_KEY"):
+        (ep_dir / "clip-error.txt").write_text("GEMINI_API_KEY is not set (add it as a GitHub Actions secret)\n")
+        raise SystemExit("clip generation skipped: GEMINI_API_KEY is not set")
     tmp = Path(tempfile.mkdtemp())
     clips = [R.tts(c["vo"], tmp / f"vo_{i}.mp3", ep.get("voice")) for i, c in enumerate(ep["cues"])]
     starts, total = timeline(ep, clips)
@@ -45,6 +48,16 @@ def render_overlay(ep_dir, ep):
     asyncio.run(overlay_frames(html, tmp / "ov", total))
 
     base = ep_dir / "base.mp4"
+    if not base.exists() and ep.get("clip"):
+        import genclip
+        c = ep["clip"]; err = ep_dir / "clip-error.txt"
+        try:
+            genclip.generate(c["prompt"], base, c.get("seconds", 12), c.get("aspect", "9:16"), c.get("resolution", "720p"), c.get("model"))
+            err.unlink(missing_ok=True)
+            print("clip generated:", R.duration(base), "s")
+        except genclip.ClipError as e:
+            err.write_text(str(e) + "\n")
+            raise SystemExit(f"clip generation failed: {e}")
     blen = float(ep.get("clip_end") or R.duration(base))
     hold = max(0.0, total - blen)
     music = ep_dir / "music.mp3"

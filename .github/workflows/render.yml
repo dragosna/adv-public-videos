@@ -54,6 +54,7 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python pipeline/render.py ${{ steps.pick.outputs.list }}
 
       - name: Voice samples
@@ -63,11 +64,13 @@ jobs:
         run: python pipeline/voice_samples.py
 
       - name: Publish videos (GitHub Pages serves docs/)
-        if: steps.pick.outputs.list != ''
+        if: always() && steps.pick.outputs.list != ''
         run: |
           git config user.name "adventour-bot"
           git config user.email "bot@users.noreply.github.com"
           git add docs/media docs/samples episodes/*/music.mp3 2>/dev/null || true
+          git add episodes/*/base.mp4 episodes/*/clip-error.txt 2>/dev/null || true
+          git add -u episodes 2>/dev/null || true
           git add docs/media
           git diff --cached --quiet || git commit -m "Render: ${{ steps.pick.outputs.list }}"
           git push
