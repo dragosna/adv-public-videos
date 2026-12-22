@@ -1,6 +1,6 @@
 """Sound effects for valul-miresei/film.py, synthesised and placed on the animation's own event times."""
 import numpy as np,sys,wave
-sr=44100;D=22.5;N=int(sr*D);o=np.zeros(N);r=np.random.default_rng(4)
+sr=44100;D=24.5;N=int(sr*D);o=np.zeros(N);r=np.random.default_rng(4)
 def add(t,s,v):
     i=int(t*sr)
     if i<0 or i>=N:return

@@ -14,7 +14,7 @@ def layer(m):
 LR,LL=layer(mr),layer(ml)
 OW,OH=1080,1920;XX,YY=np.meshgrid(np.arange(OW,dtype=np.float32),np.arange(OH,dtype=np.float32))
 sm=lambda x:(lambda q:q*q*(3-2*q))(min(1,max(0,x)));eo=lambda x:1-(1-min(1,max(0,x)))**3
-CUT=[0,3.5,7.4,12.4,16.6];END=22.5;HIT=(.5,3.95)
+CUT=[0,3.5,7.4,12.4,16.6];END=24.5;HIT=(.5,3.95)
 KF=[((770,725,810),(752,640,700)),((690,1288,1440),(700,1230,1290)),((560,1260,800),(700,1640,760)),((1050,820,640),(1060,1150,600)),((700,1240,1180),(700,1288,1430))]
 PX=[(-26,14),(-34,34),(-22,26),(-10,10),(28,-20)]   # parallax travel of the near layer, in photo pixels
 vig=1-.42*np.clip(((XX/OW-.5)**2*1.5+(YY/OH-.45)**2*1.25),0,1)
